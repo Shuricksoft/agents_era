@@ -20,19 +20,22 @@ On top of this, an agent is implemented using LlamaIndex ReAct pattern with tool
 - `search_candidates`
 - `candidate_details`
 - `general_knowledge`
+
 The agent decides which tool to use based on the user query.
+
 ---
+
 ## Project Structure
-app.py                 # Streamlit UI for resume search
-agent_app.py           # Streamlit UI for agent
-main.py                # index build entry point
-chunking.py            # chunk creation logic
-data_prepare.py        # dataset loading and preprocessing
-db_helper.py           # vector DB and retrieval
-summary.py             # candidate summarization
-services.py            # business logic layer
-tools.py               # agent tools
-openai_helper.py       # LLM request helper
+app.py                 # Streamlit UI for resume search  
+agent_app.py           # Streamlit UI for agent  
+main.py                # index build entry point  
+chunking.py            # chunk creation logic  
+data_prepare.py        # dataset loading and preprocessing  
+db_helper.py           # vector DB and retrieval  
+summary.py             # candidate summarization  
+services.py            # business logic layer  
+tools.py               # agent tools  
+openai_helper.py       # LLM request helper  
 
 ---
 
@@ -59,11 +62,11 @@ python main.py
 ```
 
 This will:
-	-	load dataset
-	-	clean and split resumes
-	-	build chunks
-	-	create embeddings
-	-	store them in Chroma DB
+- load dataset
+- clean and split resumes
+- build chunks
+- create embeddings
+- store them in Chroma DB
 
 You can also use smoke test functions for console testing purposes.
 
@@ -78,9 +81,9 @@ streamlit run app.py
 ```
 
 Features:
-	-	search candidates by query
-	-	view structured summaries
-	-	inspect supporting resume chunks
+- search candidates by query
+- view structured summaries
+- inspect supporting resume chunks
 
 ---
 
@@ -117,22 +120,22 @@ To deploy:
  
 ## Implementation Notes
 
-	-	Vector storage: ChromaDB
-	-	Embeddings: OpenAI-compatible API
-	-	LLM calls implemented via custom HTTP wrapper (due to environment constraints)
-	-	Candidate details are retrieved using semantic search + metadata filtering
-	-	Agent uses ReAct pattern with tool selection
+- Vector storage: ChromaDB
+- Embeddings: OpenAI-compatible API
+- LLM calls implemented via custom HTTP wrapper (due to environment constraints)
+- Candidate details are retrieved using semantic search + metadata filtering
+- Agent uses ReAct pattern with tool selection
 
 ---
 
 ### Limitations
 
-	-	No persistent caching of LLM summaries (which would allow to avoid unnecessary API calls)
-	-	Agent may proactively call multiple tools in a single interaction
-	-	Context handling is based on memory, not full conversational state graph
-	-	System is optimized for demonstration, not production scale
+- No persistent caching of LLM summaries (which would allow to avoid unnecessary API calls)
+- Agent may proactively call multiple tools in a single interaction
+- Context handling is based on memory, not full conversational state graph
+- System is optimized for demonstration, not production scale
  
-> Note: This implementation prioritizes clarity and correctness over premature optimization.
+**Note**: This implementation prioritizes clarity and correctness over premature optimization.
  
 ### LLM Integration
 
