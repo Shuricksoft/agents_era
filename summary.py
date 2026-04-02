@@ -1,5 +1,5 @@
 from collections import defaultdict
-import openai_helper as oah
+from openai_helper import chat_request
 import requests
 
 def combine_candidate_nodes(candidate_nodes):
@@ -30,19 +30,13 @@ def summarize_candidate_raw(candidate_id, candidate_nodes, query):
 #     )
 
 def summarize_candidate_raw_from_text(candidate_id, combined_text, query):
-    oah.validate_openai_config()
+   
 
-    url = f"{oah.openai_base_url}/chat/completions"
-    headers = {
-        "Authorization": f"Bearer {oah.openai_api_key}",
-        "Content-Type": "application/json",
-    }
-
-    SYSTEM_PROMPT = """You summarize candidate resume excerpts.
+    system_prompt = """You summarize candidate resume excerpts.
     Be concise, factual, and do not invent information
     """
 
-    USER_PORMPT_TEMPLATE = """
+    user_prompt = """
     Candidate ID: {candidate_id}
 
     User query:
@@ -64,27 +58,11 @@ def summarize_candidate_raw_from_text(candidate_id, combined_text, query):
 
     Resume excerpts:
     {combined_text}
-    """.strip()
-
-    payload = {
-        "model": "openai.gpt-5-mini",
-        "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {
-                "role": "user",
-                "content": USER_PORMPT_TEMPLATE.format(
+    """.strip().format(
                     candidate_id=candidate_id,
                     combined_text=combined_text,
                     query=query,
-                ),
-            },
-        ],
-        "max_completion_tokens": 250,
-        "temperature": 0,
-    }
+                )
+    return chat_request(system_prompt, user_prompt)
 
-    response = requests.post(url, headers=headers, json=payload, timeout=60)
-    response.raise_for_status()
-
-    data = response.json()
-    return data["choices"][0]["message"]["content"]
+    
