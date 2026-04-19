@@ -2,7 +2,7 @@
 from chunking import build_dataset_chunks, build_documents
 from data_prepare import load_source_dataframe, select_candidates
 from db_helper import index_exists, load_existing_index, build_new_index, retrieve_chunks
-from services import search_candidates, general_knowledge_tool
+from services import search_candidates, ask_general_question
 from summary import summarize_candidate_raw, group_by_candidate
 
 def smoke_test(index):
@@ -30,7 +30,7 @@ def smoke_test2():
     #     print(item["candidate_id"], item["category"], item["best_score"])
     #     print(item["summary"])
     #     print("-" * 40)
-    answer = general_knowledge_tool("What is HRIS?")
+    answer = ask_general_question("What is HRIS?")
     print(answer)
 
 
